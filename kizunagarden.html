@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KizunaGarden | App Detail</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .detail-container {
+      max-width: 800px;
+      margin: 120px auto 60px;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .back-btn {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #94a3b8;
+      font-weight: 500;
+      margin-bottom: 2rem;
+      font-size: 1rem;
+      transition: color 0.3s;
+    }
+
+    .back-btn:hover {
+      color: var(--accent-color);
+    }
+
+    .app-card {
+      background: var(--card-bg);
+      border: var(--glass-border);
+      border-radius: 24px;
+      padding: 3rem 2rem;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .app-logo-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .app-title {
+      font-size: 2.5rem;
+      background: var(--accent-gradient);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    .app-tagline {
+      color: #94a3b8;
+      font-size: 1.1rem;
+      font-weight: 500;
+    }
+
+    .app-screenshot {
+      width: 100%;
+      border-radius: 20px;
+      border: 4px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+    }
+
+    .carousel-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 440px; /* Accommodate screenshots and arrows outside */
+      margin: 1.5rem 0;
+      gap: 1.5rem;
+    }
+
+    .carousel-viewport {
+      overflow: hidden;
+      width: 100%;
+      max-width: 300px;
+      border-radius: 20px;
+    }
+
+    .carousel-track {
+      display: flex;
+      transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+      width: 700%;
+    }
+
+    .carousel-slide {
+      width: 14.285%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .carousel-btn {
+      background: rgba(30, 41, 59, 0.85);
+      border: var(--glass-border);
+      color: var(--text-color);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+      flex-shrink: 0;
+      backdrop-filter: blur(8px);
+    }
+
+    .carousel-btn:hover {
+      background: var(--accent-gradient);
+      color: white;
+      border-color: transparent;
+      transform: scale(1.1);
+    }
+
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .dot.active {
+      background: var(--accent-color);
+      transform: scale(1.1);
+      width: 20px;
+      border-radius: 10px;
+    }
+
+    .app-message {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      background: linear-gradient(120deg, #ffffff 0%, #cbd5e1 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.5;
+      text-align: center;
+      padding: 0 10px;
+    }
+
+    .app-desc {
+      color: #94a3b8;
+      max-width: 550px;
+      line-height: 1.8;
+      font-size: 1rem;
+      text-align: center;
+    }
+
+    /* Floating bubble decoration */
+    .bubble {
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      background: rgba(56, 189, 248, 0.05);
+      border-radius: 50%;
+      filter: blur(40px);
+      z-index: -1;
+    }
+
+    @media (max-width: 768px) {
+      .detail-container {
+        margin-top: 90px;
+      }
+      .app-title {
+        font-size: 2rem;
+      }
+      .app-card {
+        padding: 2rem 0.5rem;
+      }
+      .app-message {
+        font-size: 1.15rem;
+      }
+      .carousel-wrapper {
+        gap: 0.5rem;
+      }
+      .carousel-btn {
+        width: 36px;
+        height: 36px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating decoration background -->
+  <div class="bubble" style="top: 20%; left: 10%;"></div>
+  <div class="bubble" style="bottom: 15%; right: 10%; width: 250px; height: 250px; background: rgba(129, 140, 248, 0.05); filter: blur(60px);"></div>
+
+  <div class="detail-container">
+    <a href="index.html#products" class="back-btn">
+      <i class="fa-solid fa-arrow-left"></i> ポートフォリオに戻る
+    </a>
+
+    <div class="app-card">
+      <div class="app-logo-container">
+        <h1 class="app-title">KizunaGarden</h1>
+        <p class="app-tagline">Swift Student Challenge 提出用アプリ</p>
+      </div>
+
+      <!-- Carousel Wrapper (holds viewport and arrows outside) -->
+      <div class="carousel-wrapper">
+        <!-- Controls outside -->
+        <button class="carousel-btn prev-btn"><i class="fa-solid fa-chevron-left"></i></button>
+
+        <!-- Viewport (overflow hidden) -->
+        <div class="carousel-viewport">
+          <div class="carousel-track">
+            <!-- Slide 1 -->
+            <div class="carousel-slide">
+              <img class="app-screenshot" src="kizunagarden_ss.png" alt="KizunaGarden Sprout">
+              <h2 class="app-message">KizunaGardenを開いてコミュニケーションをとろう</h2>
+            </div>
+            <!-- Slide 2 -->
+            <div class="carousel-slide">
+              <img class="app-screenshot" src="kizunagarden_ss2.png" alt="KizunaGarden Flowers">
+              <h2 class="app-message">想いを育て、花を植えよう</h2>
+            </div>
+            <!-- Slide 3 -->
+            <div class="carousel-slide">
+              <img class="app-screenshot" src="kizunagarden_ss3.png" alt="KizunaGarden Garden">
+              <h2 class="app-message">今の気分の色を選び、質問して芽を植えよう。</h2>
+            </div>
+            <!-- Slide 4 -->
+            <div class="carousel-slide">
+              <img class="app-screenshot" src="kizunagarden_ss4.png" alt="KizunaGarden Reply">
+              <h2 class="app-message">相手の想いに答えよう</h2>
+            </div>
+            <!-- Slide 5 -->
+            <div class="carousel-slide">
+              <img class="app-screenshot" src="kizunagarden_ss5.png" alt="KizunaGarden Bloom">
+              <h2 class="app-message">相手の想いに答えるとお花へ育つよ。</h2>
+            </div>
+            <!-- Slide 6 -->
+            <div class="carousel-slide">
+              <img class="app-screenshot" src="kizunagarden_ss6.png" alt="KizunaGarden full Garden">
+              <h2 class="app-message">想いを伝え合ってお庭を育てよう。</h2>
+            </div>
+            <!-- Slide 7 -->
+            <div class="carousel-slide">
+              <img class="app-screenshot" src="kizunagarden_ss7.png" alt="KizunaGarden Album">
+              <h2 class="app-message">育ったお花は図鑑で見れるよ</h2>
+            </div>
+          </div>
+        </div>
+
+        <button class="carousel-btn next-btn"><i class="fa-solid fa-chevron-right"></i></button>
+      </div>
+
+      <!-- Indicators (Dots) -->
+      <div class="carousel-dots">
+        <span class="dot active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+      
+      <p class="app-desc" style="margin-top: 1.5rem;">
+        KizunaGarden（キズナガーデン）は、人と人との繋がり（絆）を育むコミュニケーション促進アプリです。<br>
+        美しく直感的なインターフェースで、日々の何気ない思いを花のように咲かせ、温かい対話を広げていく体験を提供します。
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const track = document.querySelector('.carousel-track');
+    const nextBtn = document.querySelector('.next-btn');
+    const prevBtn = document.querySelector('.prev-btn');
+    const dots = Array.from(document.querySelectorAll('.dot'));
+    
+    let currentIndex = 0;
+
+    const updateCarousel = (index) => {
+      // Move track by 14.285% for each slide (since we have 7 slides total)
+      track.style.transform = `translateX(-${index * (100 / 7)}%)`;
+      dots.forEach((dot, idx) => {
+        dot.classList.toggle('active', idx === index);
+      });
+      currentIndex = index;
+    };
+
+    nextBtn.addEventListener('click', () => {
+      let nextIndex = currentIndex + 1;
+      if (nextIndex >= 7) nextIndex = 0;
+      updateCarousel(nextIndex);
+    });
+
+    prevBtn.addEventListener('click', () => {
+      let prevIndex = currentIndex - 1;
+      if (prevIndex < 0) prevIndex = 6;
+      updateCarousel(prevIndex);
+    });
+
+    dots.forEach((dot, index) => {
+      dot.addEventListener('click', () => {
+        updateCarousel(index);
+      });
+    });
+  </script>
+</body>
+</html>
