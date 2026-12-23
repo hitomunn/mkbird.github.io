@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TerriCap | App Detail</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .detail-container {
+      max-width: 800px;
+      margin: 120px auto 60px;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .back-btn {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #94a3b8;
+      font-weight: 500;
+      margin-bottom: 2rem;
+      font-size: 1rem;
+      transition: color 0.3s;
+    }
+
+    .back-btn:hover {
+      color: var(--accent-color);
+    }
+
+    .app-card {
+      background: var(--card-bg);
+      border: var(--glass-border);
+      border-radius: 24px;
+      padding: 3rem 2rem;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .app-logo-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .app-title {
+      font-size: 2.5rem;
+      background: var(--accent-gradient);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    .app-tagline {
+      color: #94a3b8;
+      font-size: 1.1rem;
+      font-weight: 500;
+    }
+
+    .app-screenshot {
+      width: 100%;
+      border-radius: 20px;
+      border: 4px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+    }
+
+    .carousel-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 440px;
+      margin: 1.5rem 0;
+      gap: 1.5rem;
+    }
+
+    .carousel-viewport {
+      overflow: hidden;
+      width: 100%;
+      max-width: 300px;
+      border-radius: 20px;
+    }
+
+    .carousel-track {
+      display: flex;
+      transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+      width: 300%;
+    }
+
+    .carousel-slide {
+      width: calc(100% / 3);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .carousel-btn {
+      background: rgba(30, 41, 59, 0.85);
+      border: var(--glass-border);
+      color: var(--text-color);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+      flex-shrink: 0;
+      backdrop-filter: blur(8px);
+    }
+
+    .carousel-btn:hover {
+      background: var(--accent-gradient);
+      color: white;
+      border-color: transparent;
+      transform: scale(1.1);
+    }
+
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .dot.active {
+      background: var(--accent-color);
+      transform: scale(1.1);
+      width: 20px;
+      border-radius: 10px;
+    }
+
+    .app-message {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      background: linear-gradient(120deg, #ffffff 0%, #cbd5e1 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.5;
+      text-align: center;
+      padding: 0 10px;
+    }
+
+    .app-desc {
+      color: #94a3b8;
+      max-width: 550px;
+      line-height: 1.8;
+      font-size: 1rem;
+      text-align: center;
+    }
+
+    .app-role-title {
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+    }
+
+    /* Floating bubble decoration */
+    .bubble {
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      background: rgba(56, 189, 248, 0.05);
+      border-radius: 50%;
+      filter: blur(40px);
+      z-index: -1;
+    }
+
+    @media (max-width: 768px) {
+      .detail-container {
+        margin-top: 90px;
+      }
+      .app-title {
+        font-size: 2rem;
+      }
+      .app-card {
+        padding: 2rem 0.5rem;
+      }
+      .app-message {
+        font-size: 1.15rem;
+      }
+      .carousel-wrapper {
+        gap: 0.5rem;
+      }
+      .carousel-btn {
+        width: 36px;
+        height: 36px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating decoration background -->
+  <div class="bubble" style="top: 20%; left: 10%;"></div>
+  <div class="bubble" style="bottom: 15%; right: 10%; width: 250px; height: 250px; background: rgba(129, 140, 248, 0.05); filter: blur(60px);"></div>
+
+  <div class="detail-container">
+    <a href="index.html#products" class="back-btn">
+      <i class="fa-solid fa-arrow-left"></i> ポートフォリオに戻る
+    </a>
+
+    <div class="app-card">
+      <div class="app-logo-container">
+        <h1 class="app-title">TerriCap</h1>
+        <p class="app-tagline">お散歩×陣取りゲームアプリ / App Store 配信中</p>
+      </div>
+
+      <!-- Carousel Wrapper (holds viewport and arrows outside) -->
+      <div class="carousel-wrapper">
+        <!-- Controls outside -->
+        <button class="carousel-btn prev-btn"><i class="fa-solid fa-chevron-left"></i></button>
+
+        <!-- Viewport (overflow hidden) -->
+        <div class="carousel-viewport">
+          <div class="carousel-track">
+            <!-- Slide 1 -->
+            <div class="carousel-slide">
+              <img class="app-screenshot" src="terricap_ss.jpg" alt="TerriCapのマップ画面">
+              <h2 class="app-message">近くの公園を歩いて、領土にしよう</h2>
+            </div>
+            <!-- Slide 2 -->
+            <div class="carousel-slide">
+              <img class="app-screenshot" src="terricap_ss2.jpg" alt="TerriCapのランキング画面">
+              <h2 class="app-message">取った公園の数で、ランキングに挑戦しよう</h2>
+            </div>
+            <!-- Slide 3 -->
+            <div class="carousel-slide">
+              <img class="app-screenshot" src="terricap_ss3.jpg" alt="TerriCapのデータ画面とウーズの育成画面">
+              <h2 class="app-message">歩いた分だけ、相棒のウーズが育つよ</h2>
+            </div>
+          </div>
+        </div>
+
+        <button class="carousel-btn next-btn"><i class="fa-solid fa-chevron-right"></i></button>
+      </div>
+
+      <!-- Indicators (Dots) -->
+      <div class="carousel-dots">
+        <span class="dot active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+      
+      <p class="app-desc" style="margin-top: 1.5rem;">
+        TerriCapは、歩くことで公園を領土にしていく、お散歩×陣取りゲームアプリです。<br>
+        歩数や消費カロリーが、相棒の生き物「ウーズ」のエネルギーに変わります。ウーズを育てながら近所の公園を巡ることで、毎日の散歩を楽しく続けられます。
+      </p>
+
+      <div class="app-role">
+        <h2 class="app-role-title">担当（チーム開発）</h2>
+        <div class="hobby-list">
+          <span class="hobby-tag"><i class="fa-solid fa-database"></i> バックエンド</span>
+          <span class="hobby-tag"><i class="fa-solid fa-palette"></i> UIデザイン</span>
+          <span class="hobby-tag"><i class="fa-solid fa-mobile-screen"></i> フロントエンド</span>
+        </div>
+      </div>
+
+      <a href="https://apps.apple.com/jp/app/terricap/id6819723871" target="_blank" rel="noopener" class="info-btn">
+        <i class="fa-brands fa-app-store-ios"></i> App Storeで見る
+      </a>
+    </div>
+  </div>
+
+  <script>
+    const track = document.querySelector('.carousel-track');
+    const nextBtn = document.querySelector('.next-btn');
+    const prevBtn = document.querySelector('.prev-btn');
+    const dots = Array.from(document.querySelectorAll('.dot'));
+    
+    let currentIndex = 0;
+    const totalSlides = 3;
+
+    const updateCarousel = (index) => {
+      track.style.transform = `translateX(-${index * (100 / totalSlides)}%)`;
+      dots.forEach((dot, idx) => {
+        dot.classList.toggle('active', idx === index);
+      });
+      currentIndex = index;
+    };
+
+    if (totalSlides > 1) {
+      // Enable buttons if multiple slides exist
+      nextBtn.style.opacity = "1";
+      nextBtn.style.pointerEvents = "auto";
+      prevBtn.style.opacity = "1";
+      prevBtn.style.pointerEvents = "auto";
+      document.querySelector('.carousel-dots').style.display = "flex";
+
+      nextBtn.addEventListener('click', () => {
+        let nextIndex = currentIndex + 1;
+        if (nextIndex >= totalSlides) nextIndex = 0;
+        updateCarousel(nextIndex);
+      });
+
+      prevBtn.addEventListener('click', () => {
+        let prevIndex = currentIndex - 1;
+        if (prevIndex < 0) prevIndex = totalSlides - 1;
+        updateCarousel(prevIndex);
+      });
+
+      dots.forEach((dot, index) => {
+        dot.addEventListener('click', () => {
+          updateCarousel(index);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
